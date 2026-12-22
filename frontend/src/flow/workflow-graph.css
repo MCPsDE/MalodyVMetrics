@@ -1,0 +1,445 @@
+.workflow-graph {
+  container: workflow / inline-size;
+  display: grid;
+  min-width: 0;
+  gap: 0;
+}
+
+.workflow-graph .workflow-nodes {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  padding: 12px 4px 18px;
+  margin: 0;
+  overflow-x: auto;
+  list-style: none;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+}
+
+.workflow-graph .workflow-step {
+  display: flex;
+  flex: 0 0 258px;
+  min-width: 0;
+  align-items: center;
+  gap: 0;
+  scroll-snap-align: start;
+}
+
+.workflow-graph .workflow-node {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto auto;
+  align-content: start;
+  gap: 7px 12px;
+  width: auto;
+  min-width: 0;
+  min-height: 156px;
+  padding: 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 19px;
+  color: var(--ink);
+  background: linear-gradient(145deg, var(--glass-surface-strong), var(--glass-surface));
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  text-align: left;
+  transition: border-color var(--motion-fast), background var(--motion-fast), box-shadow var(--motion-fast), transform var(--motion-fast);
+  scroll-margin: 16px;
+}
+
+.workflow-graph .workflow-node:hover {
+  border-color: var(--control-border);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.workflow-graph .workflow-node:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.workflow-graph .workflow-node.is-selected {
+  border-color: var(--accent-primary);
+  background: linear-gradient(145deg, var(--selection), var(--glass-surface-strong));
+  box-shadow: 0 0 0 1px var(--accent-primary), inset 0 1px 0 var(--glass-highlight);
+}
+
+.workflow-graph .workflow-node.is-current:not(.is-selected) {
+  border-color: color-mix(in srgb, var(--accent-primary) 70%, var(--glass-border));
+  box-shadow: inset 0 0 0 1px var(--selection-soft), inset 0 1px 0 var(--glass-highlight);
+}
+
+.workflow-graph .workflow-node-index {
+  display: grid;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--accent-primary);
+  background: var(--selection-soft);
+  font-family: var(--font-numbers);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-graph .workflow-node.is-completed .workflow-node-index,
+.workflow-graph .workflow-node.is-reused .workflow-node-index {
+  color: var(--accent-secondary);
+}
+
+.workflow-graph .workflow-node.is-failed .workflow-node-index {
+  color: var(--danger);
+  background: var(--danger-surface);
+}
+
+.workflow-graph .workflow-node.is-cancelled .workflow-node-index,
+.workflow-graph .workflow-node.is-canceled .workflow-node-index {
+  color: var(--amber);
+  background: var(--warning-surface);
+}
+
+.workflow-graph .workflow-node-state {
+  display: flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.workflow-graph .workflow-node-state i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 4px var(--selection-soft);
+}
+
+.workflow-graph .workflow-node.is-running .workflow-node-state {
+  color: var(--accent-primary);
+}
+
+.workflow-graph .workflow-node.is-failed .workflow-node-state {
+  color: var(--danger);
+}
+
+.workflow-graph .workflow-node > strong {
+  align-self: center;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.workflow-graph .workflow-node-count {
+  display: flex;
+  grid-column: 1 / -1;
+  min-width: 0;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--muted);
+  font-family: var(--font-numbers);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.workflow-graph .workflow-node-count b {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.workflow-graph .workflow-node-count small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+
+.workflow-graph .workflow-node-progress {
+  display: block;
+  grid-column: 1 / -1;
+  block-size: 6px;
+  margin-top: 1px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-raised);
+}
+
+.workflow-graph .workflow-node-progress i {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  transition: width var(--motion-fluid);
+}
+
+.workflow-graph .workflow-node.is-failed .workflow-node-progress i {
+  background: var(--danger);
+}
+
+.workflow-graph .workflow-node-meta {
+  display: flex;
+  grid-column: 1 / -1;
+  min-height: 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.workflow-graph .workflow-rejected {
+  grid-column: auto;
+  color: var(--amber);
+  font-size: 14px;
+}
+
+.workflow-graph .workflow-rejected b,
+.workflow-graph .workflow-node-percent {
+  color: var(--ink);
+  font-family: var(--font-numbers);
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-graph .workflow-connector {
+  position: relative;
+  flex: 0 0 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--glass-border));
+}
+
+.workflow-graph .workflow-connector::after {
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid var(--control-border);
+  border-right: 1.5px solid var(--control-border);
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.workflow-graph .workflow-stage-details {
+  min-width: 0;
+  padding: 22px 24px 24px;
+  margin-top: 2px;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: linear-gradient(125deg, var(--glass-surface-soft), var(--glass-surface));
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+.workflow-graph .flow-stage-title {
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.workflow-graph .flow-stage-title > svg {
+  flex: 0 0 auto;
+  color: var(--accent-primary);
+}
+
+.workflow-graph .flow-stage-title > strong {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.workflow-graph .flow-stage-title > .workflow-detail-status {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  margin-inline-start: auto;
+  padding: 4px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--accent-primary);
+  background: var(--selection-soft);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.workflow-graph .flow-stage-title > .workflow-detail-status.is-failed {
+  color: var(--danger);
+  background: var(--danger-surface);
+}
+
+.workflow-graph .flow-stage-title > .workflow-detail-status.is-running {
+  color: var(--accent-secondary);
+}
+
+.workflow-graph .flow-metrics {
+  gap: 20px 28px;
+}
+
+.workflow-graph .flow-metrics > div {
+  gap: 4px;
+}
+
+.workflow-graph .flow-metrics > div > span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.workflow-graph .flow-metrics strong {
+  color: var(--ink);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-graph .flow-reasons {
+  gap: 10px 14px;
+  margin-top: 20px;
+}
+
+.workflow-graph .flow-reasons > span {
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--danger-surface);
+  border-radius: 10px;
+  background: var(--glass-surface-soft);
+}
+
+.workflow-graph .flow-file {
+  display: block;
+  margin-top: 18px;
+  color: var(--muted);
+  font-family: var(--font-numbers);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.workflow-graph .workflow-current-item {
+  gap: 16px;
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top-color: var(--glass-border);
+}
+
+.workflow-graph .workflow-current-item > header {
+  align-items: center;
+}
+
+.workflow-graph .workflow-current-item > header > strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.workflow-graph .workflow-current-item > header > span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.workflow-graph .workflow-current-item code,
+.workflow-graph .flow-file {
+  line-height: 1.5;
+}
+
+.workflow-graph .workflow-acc-values {
+  gap: 12px 24px;
+}
+
+.workflow-graph .workflow-acc-values > span {
+  align-items: baseline;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.workflow-graph .workflow-acc-values b {
+  color: var(--accent-primary);
+  font-family: var(--font-numbers);
+}
+
+.workflow-graph.is-compact .workflow-nodes {
+  padding-block: 8px 12px;
+}
+
+.workflow-graph.is-compact .workflow-step {
+  flex-basis: 238px;
+}
+
+.workflow-graph.is-compact .workflow-node {
+  min-height: 142px;
+  padding: 13px;
+}
+
+.workflow-graph.is-compact .workflow-node-count b {
+  font-size: 16px;
+}
+
+@container workflow (inline-size < 620px) {
+  .workflow-graph .workflow-stage-details {
+    padding: 18px 16px 20px;
+  }
+
+  .workflow-graph .flow-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .workflow-graph .flow-stage-title {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .workflow-graph .workflow-step,
+  .workflow-graph.is-compact .workflow-step {
+    flex-basis: 224px;
+  }
+
+  .workflow-graph .workflow-node {
+    min-height: 150px;
+  }
+
+  .workflow-graph .workflow-stage-details {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-graph .workflow-node,
+  .workflow-graph .workflow-node-progress i {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .workflow-graph .workflow-node.is-selected,
+  .workflow-graph .workflow-node.is-current,
+  .workflow-graph .workflow-node:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .workflow-graph .workflow-node-progress {
+    border: 1px solid CanvasText;
+  }
+
+  .workflow-graph .workflow-node-progress i {
+    background: Highlight;
+  }
+
+  .workflow-graph .workflow-connector {
+    background: CanvasText;
+  }
+}

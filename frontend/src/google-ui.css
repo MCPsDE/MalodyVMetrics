@@ -1,0 +1,77 @@
+.eyebrow {
+  display: none !important;
+}
+
+.replay-stage-selected {
+  padding: 20px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.replay-stage-selected > header {
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.replay-stage-chart {
+  padding: 0 0 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.replay-stage-chart h4 {
+  margin-bottom: 12px;
+}
+
+.replay-stage-metrics > div {
+  padding: 8px 10px;
+  border: 0;
+  border-inline-start: 2px solid var(--control-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.replay-stage-tab-index {
+  font-size: 13px;
+}
+
+.replay-stage-tab.is-selected {
+  outline: 1px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #e3edf7;
+    --subtle: #d0deeb;
+    --line: #a6bbce;
+    --control-border: #bfd1e0;
+  }
+
+  :root[data-theme="light"] {
+    --muted: #233950;
+    --subtle: #344f69;
+    --line: #526e87;
+    --control-border: #455f79;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(.surface, .replay-stage-selected, .replay-stage-chart, .task-detail-dialog, .flow-modal) {
+    border-color: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  :where(.button, .icon-button, .replay-stage-tab):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  .replay-stage-tab[aria-current="step"] {
+    border: 2px solid Highlight;
+  }
+}

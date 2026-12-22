@@ -1,0 +1,162 @@
+:root {
+  --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-numbers: "Cascadia Code", Consolas, monospace;
+  --background: #101b29;
+  --surface: #1a2a3c;
+  --surface-solid: rgba(24, 39, 56, .96);
+  --surface-raised: #293b50;
+  --surface-recessed: rgba(15, 27, 41, .76);
+  --chrome: rgba(21, 36, 52, .78);
+  --ink: #e5edf6;
+  --muted: #b6c5d5;
+  --subtle: #9fb2c5;
+  --accent-primary: #8ab8df;
+  --accent-strong: #c4def2;
+  --accent-secondary: #91c7bd;
+  --purple: var(--accent-primary);
+  --purple-dark: var(--accent-strong);
+  --blue: var(--accent-primary);
+  --mint: #91c7bd;
+  --amber: #e4bf83;
+  --danger: #efadb7;
+  --on-accent: #18334a;
+  --line: rgba(177, 200, 221, .19);
+  --control-border: #8096aa;
+  --glass-border: rgba(191, 214, 234, .24);
+  --glass-highlight: rgba(232, 243, 252, .1);
+  --selection: rgba(82, 119, 154, .42);
+  --selection-soft: rgba(133, 176, 213, .12);
+  --warning-surface: rgba(100, 76, 42, .45);
+  --danger-surface: rgba(104, 48, 60, .42);
+  --backdrop: rgba(6, 14, 23, .66);
+  --halo-blue: rgba(93, 139, 180, .18);
+  --halo-gray: rgba(129, 153, 177, .09);
+  --shadow: 0 18px 42px rgba(3, 10, 18, .17), inset 0 1px 0 var(--glass-highlight);
+  --floating-shadow: 0 28px 76px rgba(2, 9, 18, .38);
+  --glass-surface: rgba(30, 47, 65, .64);
+  --glass-surface-strong: rgba(23, 39, 56, .9);
+  --glass-surface-soft: rgba(31, 50, 69, .44);
+  --glass-blur: 20px;
+  --glass-panel: var(--surface);
+  --glass-chrome: var(--chrome);
+  --glass-inset: var(--surface-recessed);
+  --glass-active: var(--selection-soft);
+  --glass-success: var(--purple);
+  --glass-danger: var(--danger);
+  --radius-card: 22px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-8: 40px;
+  --space-10: 48px;
+  --motion-fast: 150ms;
+  --motion-fluid: 220ms;
+  --navigation-width: 248px;
+  --navigation-height: 0px;
+  --topbar-height: 78px;
+  --view-sticky-offset: var(--topbar-height);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --background: #e8eff5;
+  --surface: #f5f8fb;
+  --surface-solid: rgba(248, 251, 254, .96);
+  --surface-raised: #dce6ef;
+  --surface-recessed: rgba(232, 239, 245, .84);
+  --chrome: rgba(244, 248, 252, .82);
+  --ink: #20364c;
+  --muted: #536a80;
+  --subtle: #60778d;
+  --accent-primary: #315f87;
+  --accent-strong: #244d70;
+  --accent-secondary: #3f7777;
+  --purple: var(--accent-primary);
+  --purple-dark: var(--accent-strong);
+  --mint: #3f7777;
+  --amber: #76531f;
+  --danger: #8b3648;
+  --on-accent: #f5f9fc;
+  --line: rgba(45, 68, 91, .2);
+  --control-border: #8095a8;
+  --glass-border: rgba(83, 111, 137, .24);
+  --glass-highlight: rgba(255, 255, 255, .76);
+  --selection: rgba(199, 218, 234, .88);
+  --selection-soft: rgba(49, 95, 135, .09);
+  --warning-surface: rgba(239, 229, 211, .86);
+  --danger-surface: rgba(242, 225, 229, .88);
+  --backdrop: rgba(30, 47, 64, .34);
+  --halo-blue: rgba(118, 156, 190, .2);
+  --halo-gray: rgba(157, 178, 196, .2);
+  --shadow: 0 18px 40px rgba(37, 58, 78, .09), inset 0 1px 0 var(--glass-highlight);
+  --floating-shadow: 0 28px 76px rgba(35, 57, 78, .2);
+  --glass-surface: rgba(248, 251, 254, .68);
+  --glass-surface-strong: rgba(246, 250, 253, .9);
+  --glass-surface-soft: rgba(241, 246, 250, .58);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--control-border) transparent; }
+html { background: var(--background); font-size: 16px; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 82% 0%, var(--halo-blue), transparent 40%),
+    radial-gradient(ellipse at 0% 86%, var(--halo-gray), transparent 42%),
+    var(--background);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+input, select, textarea { min-width: 0; }
+code, kbd, pre { font-family: var(--font-numbers); }
+code { color: var(--muted); overflow-wrap: anywhere; font-size: 13px; }
+strong, b, td, dd, input { font-variant-numeric: tabular-nums; }
+small, time { font-size: 14px; }
+svg { flex-shrink: 0; }
+h1, h2, h3, h4 { color: var(--ink); line-height: 1.35; }
+h1 { font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-spacing: -.8px; }
+h2 { font-size: 22px; font-weight: 650; }
+h3 { font-size: 18px; font-weight: 650; }
+button, a, summary, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:is(button, a, summary, input, select, textarea):focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+input[type="checkbox"], input[type="range"], meter { accent-color: var(--purple); }
+input[type="checkbox"] { width: 20px; height: 20px; }
+input[type="range"] { min-height: 32px; }
+input::placeholder, textarea::placeholder { color: var(--subtle); opacity: 1; }
+option { background: var(--surface-solid); color: var(--ink); }
+::selection { background: var(--selection); color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.spin { animation: spin 1s linear infinite; }
+.rotate { transform: rotate(180deg); }
+.chart-surface, .player-overview, .analysis-flow-workspace, .blacklist-manager,
+.segment-lineage-drawer, .flow-modal, .task-detail-dialog { color: var(--ink); }
+:where(.chart-meta, .flow-sources, .lineage-actions, .task-detail-grid,
+.task-detail-configuration, .blacklist-records, .history-config-details,
+.workflow-stage-details, .budget-ranking, .lineage-segment-graphic) :where(p, span, code, small, time, dt, dd) {
+  color: var(--muted);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none !important; }
+  html { scroll-behavior: auto !important; }
+  .rotate { transition: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --surface: var(--surface-solid); --chrome: var(--surface-solid); }
+  *, *::before, *::after { backdrop-filter: none !important; }
+}
